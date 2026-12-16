@@ -20,6 +20,14 @@ turboada_library(
         "@platforms//os:windows": glob(["src/os/windows/*"]),
     }),
     linkopts = select({
+        # Sparrow opens its C libraries by name, and macOS does not look for
+        # them in Homebrew's folders unless the program lists those.
+        "@platforms//os:macos": [
+            "-Wl,-rpath,/opt/homebrew/opt/openssl@4/lib",
+            "-Wl,-rpath,/opt/homebrew/opt/openssl@3/lib",
+            "-Wl,-rpath,/opt/homebrew/opt/libpq/lib",
+            "-Wl,-rpath,/opt/homebrew/opt/sqlite/lib",
+        ],
         "@platforms//os:windows": ["-lws2_32"],
         "//conditions:default": [],
     }),

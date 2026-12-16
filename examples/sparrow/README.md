@@ -14,5 +14,13 @@ The programs are `blob_game`, `file_drop`, `forum`, `notes_api`, `rest_service`,
 `token_issuer`. They load OpenSSL 3 or later when they start. `forum`, `rest_service` and `todo_app` also load SQLite,
 and `notes_api` needs libpq and a running PostgreSQL.
 
+On macOS, install them with `brew install openssl@4 libpq sqlite`. macOS does not search Homebrew's folders by itself, so
+`sparrow.BUILD.bazel` adds the ones under `/opt/homebrew/opt` to each program. For libraries installed elsewhere, such as
+`/usr/local/opt` on an Intel Mac, add the folder yourself:
+
+```bash
+bazel run //bin:static_site --linkopt=-Wl,-rpath,/path/to/lib
+```
+
 `bazel run` starts a program in its runfiles folder, so that is where the databases and uploads go. Set `DATABASE` or
 `UPLOADS` to an absolute path to keep them elsewhere.
