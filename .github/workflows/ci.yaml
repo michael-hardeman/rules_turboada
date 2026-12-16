@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-24.04
+        workspace:
+          - .
+          - examples/simple
+          - examples/sparrow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bazel-contrib/setup-bazel@0.14.0
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ matrix.workspace }}
+          repository-cache: true
+      - name: Install libLLVM
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            brew install llvm
+          else
+            sudo apt-get update && sudo apt-get install -y llvm
+          fi
+      - name: Build
+        working-directory: ${{ matrix.workspace }}
+        run: bazel build //...
+      - name: Test
+        if: matrix.workspace != 'examples/sparrow'
+        working-directory: ${{ matrix.workspace }}
+        run: bazel test //...

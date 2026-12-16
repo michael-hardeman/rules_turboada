@@ -1,0 +1,14 @@
+"""rules_turboada"""
+
+module(
+    name = "rules_turboada",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.17")
+
+turboada = use_extension("//turboada:extensions.bzl", "turboada")
+use_repo(turboada, "turboada_toolchains")
+
+register_toolchains("@turboada_toolchains//:all")

@@ -1,0 +1,24 @@
+load("@bazel_skylib//rules:copy_directory.bzl", "copy_directory")
+
+package(default_visibility = ["//bin:__pkg__"])
+
+# The examples open their assets by paths such as `forum/templates`, from the
+# folder `bazel run` starts them in. Copying puts the assets at those paths. The
+# programs are in //bin, since `forum` cannot be both a program and a folder.
+[
+    copy_directory(
+        name = directory.replace("/", "_"),
+        src = "@sparrow//:examples/" + directory,
+        out = directory,
+    )
+    for directory in [
+        "blob_game/public",
+        "file_drop/public",
+        "forum/public",
+        "forum/styles",
+        "forum/templates",
+        "static_site/public",
+        "todo_app/public",
+        "todo_app/templates",
+    ]
+]

@@ -1,0 +1,5 @@
+common --enable_platform_specific_config
+# Sparrow is not ours to fix: hide its compiler warnings.
+build --auto_output_filter=all
+
+try-import %workspace%/user.bazelrc

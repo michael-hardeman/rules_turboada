@@ -1,0 +1,37 @@
+load("@rules_turboada//turboada:defs.bzl", "turboada_library")
+
+package(default_visibility = ["//visibility:public"])
+
+turboada_library(
+    name = "sparrow",
+    srcs = glob([
+        "src/*.adb",
+        "src/*.ads",
+    ]) + select({
+        "@platforms//os:linux": glob([
+            "src/os/posix/*",
+            "src/os/linux/*",
+        ]),
+        "@platforms//os:macos": glob([
+            "src/os/posix/*",
+            "src/os/bsd/*",
+            "src/os/macos/*",
+        ]),
+        "@platforms//os:windows": glob(["src/os/windows/*"]),
+    }),
+    linkopts = select({
+        "@platforms//os:windows": ["-lws2_32"],
+        "//conditions:default": [],
+    }),
+)
+
+exports_files(
+    glob(["examples/*/src/*"]) + glob(
+        [
+            "examples/*/public",
+            "examples/*/styles",
+            "examples/*/templates",
+        ],
+        exclude_directories = 0,
+    ),
+)

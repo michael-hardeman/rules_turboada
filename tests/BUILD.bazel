@@ -1,0 +1,29 @@
+load("//turboada:defs.bzl", "turboada_library", "turboada_test")
+
+turboada_library(
+    name = "stacks",
+    srcs = [
+        "stacks.adb",
+        "stacks.ads",
+        "stacks-report.adb",
+        "stacks-limits.ads",
+    ],
+    data = ["greeting.txt"],
+)
+
+turboada_library(
+    name = "counting",
+    srcs = [
+        "counting.adb",
+        "counting.ads",
+        "workers.adb",
+        "workers.ads",
+    ],
+    deps = [":stacks"],
+)
+
+turboada_test(
+    name = "units_test",
+    srcs = ["units_test.adb"],
+    deps = [":counting"],
+)

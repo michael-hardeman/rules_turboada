@@ -1,0 +1,13 @@
+"""Standalone consumer example for rules_turboada."""
+
+module(
+    name = "rules_turboada_example_simple",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "rules_turboada")
+local_path_override(
+    module_name = "rules_turboada",
+    path = "../..",
+)
+

@@ -1,0 +1,102 @@
+load("@rules_turboada//turboada:defs.bzl", "turboada_binary", "turboada_library")
+
+turboada_library(
+    name = "example_tls",
+    srcs = [
+        "@sparrow//:examples/common/src/example_tls.adb",
+        "@sparrow//:examples/common/src/example_tls.ads",
+    ],
+    deps = ["@sparrow"],
+)
+
+turboada_binary(
+    name = "blob_game",
+    srcs = [
+        "@sparrow//:examples/blob_game/src/arena.adb",
+        "@sparrow//:examples/blob_game/src/arena.ads",
+        "@sparrow//:examples/blob_game/src/blob_game.adb",
+        "@sparrow//:examples/blob_game/src/game_api.adb",
+        "@sparrow//:examples/blob_game/src/game_api.ads",
+    ],
+    data = ["//:blob_game_public"],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "file_drop",
+    srcs = [
+        "@sparrow//:examples/file_drop/src/drop_api.adb",
+        "@sparrow//:examples/file_drop/src/drop_api.ads",
+        "@sparrow//:examples/file_drop/src/file_drop.adb",
+    ],
+    data = ["//:file_drop_public"],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "forum",
+    srcs = [
+        "@sparrow//:examples/forum/src/forum.adb",
+        "@sparrow//:examples/forum/src/forum_bbcode.adb",
+        "@sparrow//:examples/forum/src/forum_bbcode.ads",
+        "@sparrow//:examples/forum/src/forum_pages.adb",
+        "@sparrow//:examples/forum/src/forum_pages.ads",
+    ],
+    data = [
+        "//:forum_public",
+        "//:forum_styles",
+        "//:forum_templates",
+    ],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "notes_api",
+    srcs = [
+        "@sparrow//:examples/notes_api/src/note_routes.adb",
+        "@sparrow//:examples/notes_api/src/note_routes.ads",
+        "@sparrow//:examples/notes_api/src/notes_api.adb",
+    ],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "rest_service",
+    srcs = [
+        "@sparrow//:examples/rest_service/src/bookmark_api.adb",
+        "@sparrow//:examples/rest_service/src/bookmark_api.ads",
+        "@sparrow//:examples/rest_service/src/rest_service.adb",
+    ],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "static_site",
+    srcs = ["@sparrow//:examples/static_site/src/static_site.adb"],
+    data = ["//:static_site_public"],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "todo_app",
+    srcs = [
+        "@sparrow//:examples/todo_app/src/todo_app.adb",
+        "@sparrow//:examples/todo_app/src/todo_pages.adb",
+        "@sparrow//:examples/todo_app/src/todo_pages.ads",
+    ],
+    data = [
+        "//:todo_app_public",
+        "//:todo_app_templates",
+    ],
+    deps = [":example_tls"],
+)
+
+turboada_binary(
+    name = "token_issuer",
+    srcs = [
+        "@sparrow//:examples/notes_api/src/issuer_routes.adb",
+        "@sparrow//:examples/notes_api/src/issuer_routes.ads",
+        "@sparrow//:examples/notes_api/src/token_issuer.adb",
+    ],
+    deps = [":example_tls"],
+)
